@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 760" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c5364"/><stop offset="48%" stop-color="#76a39a"/><stop offset="70%" stop-color="#dcfcc4" stop-opacity="0.85"/><stop offset="100%" stop-color="#233d36"/></linearGradient></defs>
+  <rect width="560" height="760" fill="url(#pt)"/>
+  <circle cx="280" cy="400" r="88" fill="#f9fde8" opacity="0.72"/>
+  <path d="M0 495 Q160 400 290 465 T560 420 L560 520 L0 520 Z" fill="#2c4e43"/>
+  <rect y="515" width="560" height="245" fill="#1e3c45"/>
+  <g fill="#dcfcc4" opacity="0.35">
+    <rect x="210" y="540" width="140" height="6" rx="3"/>
+    <rect x="235" y="562" width="90" height="5" rx="2.5"/>
+    <rect x="220" y="584" width="120" height="5" rx="2.5"/>
+    <rect x="248" y="608" width="64" height="4" rx="2"/>
+  </g>
+  <g fill="#162924">
+    <polygon points="-20,620 45,390 110,620"/>
+    <polygon points="455,610 515,405 575,610"/>
+  </g>
+</svg>

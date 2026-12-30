@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfe9e3" />
+      <stop offset="48%" stop-color="#e8efe8" />
+      <stop offset="100%" stop-color="#cddbd2" />
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f6f2" stop-opacity="0" />
+      <stop offset="60%" stop-color="#eef4ef" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#dce8df" stop-opacity="0.92" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)" />
+  <circle cx="960" cy="180" r="140" fill="#f7faf4" opacity="0.7" />
+  <!-- Far misty ridge -->
+  <path d="M0 430 Q180 340 360 390 T760 360 T1140 385 L1280 355 L1280 720 L0 720 Z" fill="#b4c8bc" opacity="0.55" />
+  <!-- Mid ridge pines -->
+  <g fill="#7d9d8d" opacity="0.65">
+    <path d="M0 490 Q240 420 500 465 T1000 440 L1280 460 L1280 720 L0 720 Z" />
+    <polygon points="85,480 112,350 139,480" />
+    <polygon points="150,490 175,375 200,490" />
+    <polygon points="295,480 325,335 355,480" />
+    <polygon points="440,485 468,365 496,485" />
+    <polygon points="620,475 655,320 690,475" />
+    <polygon points="825,470 858,340 891,470" />
+    <polygon points="995,480 1028,330 1061,480" />
+    <polygon points="1160,475 1190,348 1220,475" />
+  </g>
+  <rect y="360" width="1280" height="220" fill="url(#mist)" />
+  <!-- Foreground evergreen tree line -->
+  <g fill="#3a604f">
+    <path d="M0 595 L1280 595 L1280 720 L0 720 Z" />
+    <polygon points="10,610 52,415 94,610" />
+    <polygon points="60,615 110,375 160,615" />
+    <polygon points="135,610 176,435 217,610" />
+    <polygon points="195,620 248,390 301,620" />
+    <polygon points="285,615 322,455 359,615" />
+    <polygon points="345,625 405,365 465,625" />
+    <polygon points="445,620 492,430 539,620" />
+    <polygon points="518,622 570,395 622,622" />
+    <polygon points="608,618 648,450 688,618" />
+    <polygon points="675,620 735,355 795,620" />
+    <polygon points="775,618 820,425 865,618" />
+    <polygon points="845,622 902,380 959,622" />
+    <polygon points="940,618 986,440 1032,618" />
+    <polygon points="1012,622 1072,370 1132,622" />
+    <polygon points="1115,618 1162,415 1209,618" />
+    <polygon points="1188,622 1245,390 1302,622" />
+  </g>
+  <!-- Deep base trees -->
+  <g fill="#233d36">
+    <path d="M0 645 L1280 645 L1280 720 L0 720 Z" />
+    <polygon points="-15,690 35,490 85,690" />
+    <polygon points="120,695 170,515 220,695" />
+    <polygon points="255,695 310,480 365,695" />
+    <polygon points="410,695 455,525 500,695" />
+    <polygon points="545,695 605,495 665,695" />
+    <polygon points="720,695 775,510 830,695" />
+    <polygon points="895,695 950,475 1005,695" />
+    <polygon points="1055,695 1105,515 1155,695" />
+    <polygon points="1195,695 1255,485 1315,695" />
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local env files & exported PDFs
+.env
+.env.*
+*.pdf
+
+# Personal financial configs & photos (never commit)
+src/data/personal/*
+!src/data/personal/.gitkeep
+public/assets/personal/*
+!public/assets/personal/.gitkeep

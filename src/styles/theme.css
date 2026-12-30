@@ -1,0 +1,50 @@
+:root {
+  /* Core presentation palette */
+  --slide-outer-bg: #ffffff;
+  --slide-card-bg: #233d36;
+  --slide-card-bg-elevated: #2b4a41;
+  --slide-heading: #dcfcc4;
+  --slide-text: #f3f7f4;
+  --slide-muted: #b8cec4;
+  --slide-accent-line: rgba(243, 247, 244, 0.78);
+  --hero-title: #1f3c34;
+  --hero-footer: #f5f9f6;
+
+  /* Frame geometry on 1280×720 logical canvas */
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --slide-outer-padding: 20px;
+  --slide-card-radius: 22px;
+
+  /* Typography */
+  --font-display: 'Barlow', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* App shell */
+  --stage-backdrop: #111b18;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--stage-backdrop);
+  color: var(--slide-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+select {
+  font-family: inherit;
+}

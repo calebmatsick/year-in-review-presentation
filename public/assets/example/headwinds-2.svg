@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid slice">
+  <rect width="480" height="480" fill="#cfd9d2"/>
+  <path d="M0 245 Q150 180 300 225 T480 190 L480 480 L0 480 Z" fill="#8fa372"/>
+  <path d="M0 290 Q170 250 320 280 T480 260 L480 480 L0 480 Z" fill="#c79557" opacity="0.72"/>
+  <path d="M110 480 L220 265 L260 265 L370 480 Z" fill="#4f5654"/>
+  <path d="M238 480 L240 265" stroke="#f0c85e" stroke-width="6" stroke-dasharray="18 14"/>
+</svg>
