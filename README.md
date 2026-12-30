@@ -1,18 +1,118 @@
 # Year-in-Review Financial Presentation
 
-A reusable, config-driven **React + Vite + TypeScript** presentation framework for annual family financial reviews. Plug in your numbers, highlights, goals, and photos via a single typed config file — totals, Sankey flow percentages, net worth deltas, and asset-allocation shares calculate automatically.
+A reusable, config-driven **React + Vite + TypeScript** presentation framework for annual family financial reviews. Plug your numbers, highlights, goals, and photos into one typed config file — totals, Sankey flow percentages, net worth deltas, and asset-allocation shares calculate automatically.
 
-## Features
+![Example Template Cover Slide](docs/screenshots/cover.png)
 
-- **16:9 Scaled Slide Engine** (`1280×720` canvas) with keyboard shortcuts, touch swipes, URL deep-linking (`#<deckId>/<slideNumber>`), fullscreen, and a live slide **Overview Grid**.
-- **Interactive SVG Charts**:
-  - **Sankey Flow Diagram** (`d3-sankey`) with hover highlights, share-of-income tooltips, and `autoRemainder` balancing. Supports 1, 2, or more scenarios per year (e.g. Combined + Single Income).
-  - **Net Worth History Area Chart** with date-range stats, hover crosshair, and exact daily readout.
-  - **Net Worth Breakdown Donut** that auto-sums accounts by category plus optional manual equity (e.g. Home Equity).
-  - **Account Breakdown Bar Chart** with color-coded bars and multi-row legend.
-- **Multi-Year Switcher**: Drop multiple yearly configs into `src/data/personal/` and switch between them from the floating bottom bar.
-- **Privacy by Default**: `src/data/personal/*` and `public/assets/personal/*` are gitignored so personal financial numbers and family photos never get committed. Cloning without personal files automatically loads the anonymized **Example Template**.
-- **1:1 PDF Export**: Press `P` (or click the print button) and choose **Save as PDF** with background graphics enabled for crisp `1280×720` slides.
+## Why Use This?
+
+Most annual financial reviews end up as a fragile deck of pasted screenshots from SankeyMATIC, bank dashboards, and spreadsheets — meaning every number tweak forces you to re-export and re-align everything from scratch.
+
+This project replaces that workflow with **code**:
+
+- **One config, auto-calculated math:** Update an income, budget category, or account balance in a typed TypeScript file and every total, percentage, delta, and chart updates automatically.
+- **Built-in scenario modeling:** Define shared `BUDGET_ITEMS` once and reuse them across multiple Sankey flow slides (e.g., *Combined Income* vs. *Single Income*) with `autoRemainder: true` keeping every flow balanced to the dollar.
+- **Cohesive, presentation-ready theme:** Every chart (Sankey, area, donut, bar) shares the same evergreen, mint, lake-blue, and botanical palette instead of looking like mismatched app screenshots.
+- **Smooth presenting & 1:1 PDF export:** Uniformly scaled `1280×720` (16:9) canvas, keyboard/touch navigation, URL deep-links (`#<deckId>/<slideNumber>`), live slide overview grid, fullscreen, and one-key `P` print-to-PDF export.
+- **Privacy by default:** `src/data/personal/*` and `public/assets/personal/*` are gitignored so real financial numbers and family photos never get committed. Cloning the repo without personal files loads the anonymized **Example Template** shown here automatically.
+
+## Showcase (Example Template)
+
+All screenshots below come from the built-in anonymized **Example Template** (`src/data/example.ts` + custom SVG artwork in `public/assets/example/`).
+
+### Interactive Sankey Flow Diagram
+Supports 1, 2, or more scenarios per year with hover highlights, share-of-income tooltips, and automatic column label spacing.
+
+![Sankey Flow Diagram](docs/screenshots/flow-diagram.png)
+
+### Net Worth History
+Area chart with gradient fill, period deltas, 1-day change, date range badge, and interactive hover crosshair.
+
+![Net Worth History](docs/screenshots/net-worth.png)
+
+### Net Worth & Account Breakdown
+Donut slices automatically aggregate accounts by `category` plus optional manual equity (like `Home Equity`).
+
+| Net Worth Breakdown | Account Breakdown |
+| :---: | :---: |
+| ![Net Worth Breakdown Donut](docs/screenshots/net-worth-breakdown.png) | ![Account Breakdown Bar Chart](docs/screenshots/account-breakdown.png) |
+
+### Live Slide Overview Grid
+Press `G` anytime to jump between slides in a responsive grid of live previews.
+
+![Slide Overview Grid](docs/screenshots/overview-grid.png)
+
+## How It Works
+
+### 1. Plug In Your Numbers (`src/data/personal/2026.ts`)
+
+Every deck is a single typed `FinancialReviewConfig` object. Reuse shared budget constants across scenarios and mark one savings leaf with `autoRemainder: true` so your Sankey diagrams always balance:
+
+```ts
+const SHARED_BUDGET_ITEMS: FlowItem[] = [
+  { label: 'Shopping & Home', amount: 11200, color: '#E5CA73' },
+  { label: 'Travel & Getaways', amount: 6400, color: '#6EC4D1' },
+  { label: 'Groceries', amount: 6200, color: '#8BC98D' },
+  { label: 'Dining Out', amount: 3600, color: '#B5CC6F' },
+];
+
+flowDiagrams: [
+  {
+    id: 'flow-2026-combined',
+    titleLines: ['Flow Diagram', '2026'],
+    incomes: [
+      { label: 'Partner A Salary', amount: 112000, color: '#6EB5C0' },
+      { label: 'Partner B Salary', amount: 88000, color: '#8AC7B4' },
+    ],
+    outflows: [
+      { label: 'Taxes', amount: 52000, color: '#7096AD' },
+      {
+        label: 'Savings',
+        color: '#52C48D',
+        children: [
+          { label: '401k', amount: 31000, color: '#78D6B8' },
+          // Automatically fills remaining unallocated income
+          { label: 'Cash & Brokerage', autoRemainder: true, color: '#B8E8A5' },
+        ],
+      },
+      { label: 'Housing', amount: 36000, color: '#4FA3C7' },
+      { label: 'Budget', color: '#E5CA73', children: SHARED_BUDGET_ITEMS },
+    ],
+  },
+];
+```
+
+And your donut chart rolls up automatically from your account list:
+
+```ts
+netWorthBreakdown: {
+  title: 'Net Worth Breakdown',
+  photo: { src: '/assets/personal/2026/portrait.jpg', alt: 'Family portrait' },
+  categories: [
+    { id: 'cash', label: 'Cash', color: '#C6ECAE' },
+    { id: 'investments', label: 'Investments', color: '#52C48D' },
+    { id: 'homeEquity', label: 'Home Equity', color: '#5CAFC8', extraAmount: 78200 },
+  ],
+},
+```
+
+You can also override colors per deck using the optional `theme?: Partial<ThemePalette>` property in your config file.
+
+### 2. Included Slide Templates (12-Slide Default Arc)
+
+| # | Slide | Template |
+| --- | --- | --- |
+| 1 | **Cover** | Full-bleed hero backdrop with title and ordinal date footer |
+| 2 | **Year-in-Review** | Highlight bullets (nested sub-bullets supported) + 2 stacked photos |
+| 3 | **Tailwinds** | Bullets + right white-cutout framed photo |
+| 4–5 | **Flow Diagrams** | Dynamic `SankeyChart` — add 1, 2, or more scenarios in `flowDiagrams` |
+| 6 | **Net Worth** | Area chart with gradient fill, stats header, and hover crosshair |
+| 7 | **Net Worth Breakdown** | Tall portrait photo + interactive category donut chart |
+| 8 | **Account Breakdown** | Rounded botanical bar chart + multi-row legend |
+| 9 | **Goals** | Stacked title + icon/photo rows for next year's goals |
+| 10 | **Headwinds** | Bullets + diagonal overlapping 2-photo collage |
+| 11 | **Closing** | Full-bleed hero backdrop with thank-you message & family footer |
+| 12 | **Dinner Activity** | Spacious discussion prompts + 2 stacked photos |
 
 ## Quick Start
 
@@ -21,15 +121,25 @@ npm install
 npm run dev
 ```
 
+Open the local URL shown in your terminal to browse the **Example Template**.
+
 ## Creating a New Year
 
 1. Copy the example template into the gitignored `personal/` folder:
    ```bash
    cp src/data/example.ts src/data/personal/2026.ts
    ```
-2. Add your photos under `public/assets/personal/2026/` and update the image paths in `src/data/personal/2026.ts`.
-3. Update your income, budget, accounts, net worth history, bullets, and goals. Use `autoRemainder: true` on one savings leaf item so each Sankey diagram balances automatically.
-4. Refresh the app — your new year appears automatically in the deck selector and defaults to the newest year.
+2. Drop your photos into `public/assets/personal/2026/` and update the image paths in `src/data/personal/2026.ts`.
+3. Replace the sample numbers, bullets, goals, and net worth history points.
+4. Refresh the browser — `src/data/registry.ts` automatically discovers every file in `src/data/personal/*.ts`, sorts newest year first, and adds them to the bottom deck selector.
+
+> **Tip:** Both `src/data/personal/*` and `public/assets/personal/*` (plus `*.pdf` and `.env*`) are gitignored, so you can push framework changes publicly while keeping your personal data and photos private (e.g., backed up in iCloud/Dropbox or a separate private repo).
+
+## Exporting to PDF
+
+1. Press `P` (or click the printer icon in the bottom control bar).
+2. In your browser's print dialog, choose **Save as PDF**.
+3. Enable **Background graphics** and set margins to **None** for crisp, edge-to-edge `1280×720` slides.
 
 ## Keyboard Shortcuts
 

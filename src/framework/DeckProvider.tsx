@@ -54,7 +54,9 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
   const initial = useMemo(() => parseHash(decks), [decks]);
   const [activeDeckId, setActiveDeckId] = useState(initial.deckId);
   const [slideIndex, setSlideIndex] = useState(initial.slideIndex);
-  const [isOverviewOpen, setOverviewOpen] = useState(false);
+  const [isOverviewOpen, setOverviewOpen] = useState(
+    () => new URLSearchParams(window.location.search).get('overview') === '1'
+  );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isIdle, setIsIdle] = useState(false);
   const idleTimerRef = useRef<number | null>(null);
