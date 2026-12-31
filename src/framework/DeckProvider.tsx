@@ -64,9 +64,31 @@ interface DeckProviderProps {
   children: ReactNode;
 }
 
+function applyThemePreviewParam(decks: FinancialReviewConfig[]): FinancialReviewConfig[] {
+  const param = new URLSearchParams(window.location.search).get('theme');
+  if (param !== 'evergreen' && param !== 'ink-wash') return decks;
+  return decks.map((d) => {
+    if (!d.isExample) return d;
+    if (param === 'ink-wash') {
+      return {
+        ...d,
+        themePreset: 'ink-wash',
+        cover: { ...d.cover, heroImage: '/assets/themes/ink-wash/hero-cover.png' },
+        closing: { ...d.closing, heroImage: '/assets/themes/ink-wash/hero-closing.png' },
+      };
+    }
+    return {
+      ...d,
+      themePreset: 'evergreen',
+      cover: { ...d.cover, heroImage: '/assets/example/forest-hero.svg' },
+      closing: { ...d.closing, heroImage: '/assets/example/forest-hero.svg' },
+    };
+  });
+}
+
 export function DeckProvider({ decks: initialDecks, children }: DeckProviderProps) {
   const [decksState, setDecksState] = useState<FinancialReviewConfig[]>(() =>
-    initialDecks.map((d) => deepClone(d))
+    applyThemePreviewParam(initialDecks.map((d) => deepClone(d)))
   );
   const snapshotsRef = useRef<Map<string, FinancialReviewConfig>>(
     new Map(initialDecks.map((d) => [d.id, deepClone(d)]))
