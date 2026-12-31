@@ -1,14 +1,61 @@
 :root {
-  /* Core presentation palette */
+  /* Core presentation palette — Evergreen (default dark preset) */
   --slide-outer-bg: #ffffff;
   --slide-card-bg: #233d36;
   --slide-card-bg-elevated: #2b4a41;
+  --slide-card-bg-image: none;
+  --slide-card-border: none;
   --slide-heading: #dcfcc4;
   --slide-text: #f3f7f4;
   --slide-muted: #b8cec4;
   --slide-accent-line: rgba(243, 247, 244, 0.78);
+  --slide-accent-dot: rgba(243, 247, 244, 0.78);
   --hero-title: #1f3c34;
   --hero-footer: #f5f9f6;
+  --goal-title: #ffffff;
+  --photo-bg: #1a2f29;
+  --photo-fallback-bg: linear-gradient(135deg, #2b4a41 0%, #1d332d 100%);
+  --photo-fallback-border: rgba(220, 252, 196, 0.28);
+  --cutout-frame-bg: #ffffff;
+
+  /* Chart tokens — Evergreen */
+  --chart-label: #f3f7f4;
+  --chart-value: #dcfcc4;
+  --chart-value-muted: #c8e6b8;
+  --chart-pill-bg: rgba(20, 38, 33, 0.92);
+  --chart-pill-stroke: rgba(220, 252, 196, 0.2);
+  --chart-pill-title: #ffffff;
+  --chart-pill-value: #dcfcc4;
+  --chart-leader-line: rgba(220, 252, 196, 0.4);
+  --chart-grid: rgba(220, 252, 196, 0.18);
+  --chart-baseline: rgba(220, 252, 196, 0.42);
+  --chart-axis: #c8dbd1;
+  --chart-axis-muted: #9db8ac;
+  --chart-highlight: #dcfcc4;
+  --chart-legend-text: #e6f0ea;
+  --chart-tooltip-bg: rgba(15, 29, 25, 0.96);
+  --chart-tooltip-text: #f4f8f5;
+  --chart-tooltip-title: #dcfcc4;
+  --chart-tooltip-muted: #b8cec4;
+  --chart-tooltip-border: rgba(220, 252, 196, 0.35);
+  --sankey-ribbon-opacity: 0.42;
+  --sankey-ribbon-hover-opacity: 0.78;
+  --sankey-ribbon-dim-opacity: 0.12;
+
+  /* Net Worth card tokens — Evergreen */
+  --nw-card-bg: linear-gradient(180deg, #1b322b 0%, #172b25 100%);
+  --nw-card-border: rgba(220, 252, 196, 0.16);
+  --nw-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  --nw-delta-pos: #8ce8aa;
+  --nw-delta-neg: #f09588;
+  --nw-grad-top: #5fd19a;
+  --nw-grad-mid: #3ca87d;
+  --nw-grad-bot: #172b25;
+  --nw-stroke: #b7f5b4;
+  --nw-dot-fill: #dcfcc4;
+  --nw-dot-stroke: #172b25;
+  --nw-pill-bg: rgba(255, 255, 255, 0.06);
+  --nw-pill-border: rgba(220, 252, 196, 0.2);
 
   /* Frame geometry on 1280×720 logical canvas */
   --slide-width: 1280px;
@@ -22,6 +69,73 @@
 
   /* App shell */
   --stage-backdrop: #111b18;
+}
+
+:root[data-theme='ink-wash'] {
+  /* Core presentation palette — Ink Wash (sumi-e light preset) */
+  --slide-outer-bg: #eef2f1;
+  --slide-card-bg: #f7f9f8;
+  --slide-card-bg-elevated: #edf1f0;
+  --slide-card-bg-image: url('/assets/themes/ink-wash/slide-bg.png');
+  --slide-card-border: 1px solid rgba(45, 54, 58, 0.14);
+  --slide-heading: #2b3438;
+  --slide-text: #344046;
+  --slide-muted: #64747e;
+  --slide-accent-line: rgba(95, 115, 128, 0.42);
+  --slide-accent-dot: #e4786a;
+  --hero-title: #2b3438;
+  --hero-footer: #2b3438;
+  --goal-title: #2b3438;
+  --photo-bg: #e7eeec;
+  --photo-fallback-bg: linear-gradient(135deg, #edf2f1 0%, #e1e9e8 100%);
+  --photo-fallback-border: rgba(45, 54, 58, 0.22);
+  --cutout-frame-bg: #e4ebea;
+
+  /* Chart tokens — Ink Wash */
+  --chart-label: #2b3438;
+  --chart-value: #46647d;
+  --chart-value-muted: #587287;
+  --chart-pill-bg: rgba(247, 249, 248, 0.94);
+  --chart-pill-stroke: rgba(45, 54, 58, 0.18);
+  --chart-pill-title: #2b3438;
+  --chart-pill-value: #46647d;
+  --chart-leader-line: rgba(45, 54, 58, 0.3);
+  --chart-grid: rgba(45, 54, 58, 0.13);
+  --chart-baseline: rgba(45, 54, 58, 0.34);
+  --chart-axis: #5a6b76;
+  --chart-axis-muted: #6b7d88;
+  --chart-highlight: #c9584a;
+  --chart-legend-text: #344046;
+  --chart-tooltip-bg: rgba(43, 52, 56, 0.96);
+  --chart-tooltip-text: #f7f9f8;
+  --chart-tooltip-title: #f3c4bd;
+  --chart-tooltip-muted: #c8d3d8;
+  --chart-tooltip-border: rgba(228, 120, 106, 0.38);
+  --sankey-ribbon-opacity: 0.52;
+  --sankey-ribbon-hover-opacity: 0.84;
+  --sankey-ribbon-dim-opacity: 0.14;
+
+  /* Net Worth card tokens — Ink Wash */
+  --nw-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 246, 0.95) 100%);
+  --nw-card-border: rgba(45, 54, 58, 0.12);
+  --nw-card-shadow: 0 10px 26px rgba(34, 48, 56, 0.08);
+  --nw-delta-pos: #3c7d6e;
+  --nw-delta-neg: #c95448;
+  --nw-grad-top: #6d8ba6;
+  --nw-grad-mid: #8fa9be;
+  --nw-grad-bot: #f7f9f8;
+  --nw-stroke: #46647d;
+  --nw-dot-fill: #e4786a;
+  --nw-dot-stroke: #ffffff;
+  --nw-pill-bg: rgba(45, 54, 58, 0.05);
+  --nw-pill-border: rgba(45, 54, 58, 0.16);
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* App shell */
+  --stage-backdrop: #cfd8d7;
 }
 
 *,

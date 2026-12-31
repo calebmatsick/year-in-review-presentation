@@ -96,7 +96,7 @@ netWorthBreakdown: {
 },
 ```
 
-You can also override colors per deck using the optional `theme?: Partial<ThemePalette>` property in your config file.
+You can also choose a built-in theme preset (`themePreset: 'evergreen' | 'ink-wash'`) or override individual color tokens via `theme?: Partial<ThemePalette>` in your config file.
 
 ### 2. Included Slide Templates (12-Slide Default Arc)
 
@@ -141,10 +141,21 @@ Open the local URL shown in your terminal to browse the **Example Template**.
 2. In your browser's print dialog, choose **Save as PDF**.
 3. Enable **Background graphics** and set margins to **None** for crisp, edge-to-edge `1280×720` slides.
 
+## Visual Editor & Photo Studio
+
+Press **`E`** (or click the **pencil icon** in the bottom control bar) to open the live split-screen **Presentation Studio** right beside the active slide:
+
+- **Slide tab:** Automatically matches whichever slide you're viewing — edit titles, dates, bullets (including nested sub-bullets), Sankey flow incomes/outflows (with live balance checking and 1-click `autoRemainder`), goals, and accounts.
+- **CSV Net Worth Import:** Paste `Date, Value` rows straight from Empower, Fidelity, or Excel to populate the Net Worth area chart instantly.
+- **Photos tab:** Bulk drag-and-drop multiple photos into `public/assets/personal/<year>/`, auto-resize them to crisp presentation dimensions, pick photos from your uploaded library or theme backdrops, and drag the **focal-point reticle** to crop portraits perfectly in real time.
+- **Setup tab:** Switch between **Evergreen** (dark) and **Ink Wash** (light sumi-e) theme presets, edit the deck label/year, or click **`+`** to spin up a new year.
+- **Save behavior:** When running locally via `npm run dev`, a dev-only Vite middleware saves directly to `src/data/personal/<year>.ts` and uploads images to `public/assets/personal/<year>/`. In static builds, it automatically downloads a clean `.ts` file instead.
+
 ## Keyboard Shortcuts
 
 | Key | Action |
 | --- | --- |
+| `E` | Toggle Presentation Studio / Editor |
 | `→` / `Space` / `PageDown` | Next slide |
 | `←` / `PageUp` | Previous slide |
 | `Home` / `End` | First / last slide |

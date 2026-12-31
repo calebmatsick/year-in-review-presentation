@@ -1,3 +1,5 @@
+export type ThemePreset = 'evergreen' | 'ink-wash';
+
 export interface ThemePalette {
   outerBg: string;
   cardBg: string;
@@ -89,6 +91,7 @@ export interface FinancialReviewConfig {
   year: number;
   label: string;
   isExample?: boolean;
+  themePreset?: ThemePreset;
   theme?: Partial<ThemePalette>;
   cover: {
     titleLines: string[];

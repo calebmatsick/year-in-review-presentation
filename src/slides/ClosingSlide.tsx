@@ -4,13 +4,20 @@ interface ClosingSlideProps {
   messageLines: string[];
   footer: string;
   heroImage: string;
+  layout?: 'bottom-footer' | 'centered-subtitle';
 }
 
-export function ClosingSlide({ messageLines, footer, heroImage }: ClosingSlideProps) {
+export function ClosingSlide({
+  messageLines,
+  footer,
+  heroImage,
+  layout = 'bottom-footer',
+}: ClosingSlideProps) {
   return (
     <HeroSlideFrame
       backgroundSrc={heroImage}
-      backgroundAlt="Closing forest backdrop"
+      backgroundAlt="Closing backdrop"
+      layout={layout}
       footer={footer}
     >
       <h2 className="hero-title hero-title--closing">

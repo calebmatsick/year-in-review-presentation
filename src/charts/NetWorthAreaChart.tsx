@@ -147,9 +147,9 @@ export function NetWorthAreaChart({
         >
           <defs>
             <linearGradient id="nw-area-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5fd19a" stopOpacity={0.55} />
-              <stop offset="55%" stopColor="#3ca87d" stopOpacity={0.22} />
-              <stop offset="100%" stopColor="#172b25" stopOpacity={0.02} />
+              <stop offset="0%" style={{ stopColor: 'var(--nw-grad-top)', stopOpacity: 0.52 }} />
+              <stop offset="55%" style={{ stopColor: 'var(--nw-grad-mid)', stopOpacity: 0.22 }} />
+              <stop offset="100%" style={{ stopColor: 'var(--nw-grad-bot)', stopOpacity: 0.02 }} />
             </linearGradient>
           </defs>
 
@@ -163,14 +163,14 @@ export function NetWorthAreaChart({
                   x2={SVG_W - PAD.right}
                   y1={y}
                   y2={y}
-                  stroke="rgba(220, 252, 196, 0.16)"
+                  stroke="var(--chart-grid)"
                   strokeWidth={1}
                   strokeDasharray="3 4"
                 />
                 <text
                   x={SVG_W - PAD.right + 12}
                   y={y + 4}
-                  fill="#a9c3b7"
+                  fill="var(--chart-axis)"
                   fontSize={13}
                   fontWeight={500}
                 >
@@ -180,9 +180,9 @@ export function NetWorthAreaChart({
             );
           })}
 
-          {/* Translucent botanical mint area + luminous top stroke */}
+          {/* Gradient area + crisp top stroke */}
           <path d={areaPath} fill="url(#nw-area-grad)" />
-          <path d={linePath} fill="none" stroke="#b7f5b4" strokeWidth={2.5} strokeLinejoin="round" />
+          <path d={linePath} fill="none" stroke="var(--nw-stroke)" strokeWidth={2.5} strokeLinejoin="round" />
 
           {/* Baseline */}
           <line
@@ -190,19 +190,19 @@ export function NetWorthAreaChart({
             x2={SVG_W - PAD.right}
             y1={PAD.top + plotH}
             y2={PAD.top + plotH}
-            stroke="rgba(220, 252, 196, 0.34)"
+            stroke="var(--chart-baseline)"
             strokeWidth={1.5}
           />
 
           {/* Bottom start / end date labels */}
-          <text x={PAD.left} y={SVG_H - 8} fill="#a9c3b7" fontSize={14} fontWeight={500}>
+          <text x={PAD.left} y={SVG_H - 8} fill="var(--chart-axis)" fontSize={14} fontWeight={500}>
             {stats.startDateLabel}
           </text>
           <text
             x={SVG_W - PAD.right}
             y={SVG_H - 8}
             textAnchor="end"
-            fill="#a9c3b7"
+            fill="var(--chart-axis)"
             fontSize={14}
             fontWeight={500}
           >
@@ -217,7 +217,7 @@ export function NetWorthAreaChart({
                 x2={activeCoord.x}
                 y1={PAD.top}
                 y2={PAD.top + plotH}
-                stroke="#dcfcc4"
+                stroke="var(--nw-stroke)"
                 strokeWidth={1.5}
                 strokeDasharray="4 3"
                 strokeOpacity={0.65}
@@ -226,8 +226,8 @@ export function NetWorthAreaChart({
                 cx={activeCoord.x}
                 cy={activeCoord.y}
                 r={6}
-                fill="#dcfcc4"
-                stroke="#172b25"
+                fill="var(--nw-dot-fill)"
+                stroke="var(--nw-dot-stroke)"
                 strokeWidth={3}
               />
             </g>

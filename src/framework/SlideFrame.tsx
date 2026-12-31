@@ -1,12 +1,12 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { BulletItem, SlidePhoto } from '../data/schema';
-import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface HeroSlideFrameProps {
   backgroundSrc: string;
   backgroundAlt?: string;
   footer: ReactNode;
+  layout?: 'bottom-footer' | 'centered-subtitle';
   children: ReactNode;
 }
 
@@ -14,18 +14,26 @@ export function HeroSlideFrame({
   backgroundSrc,
   backgroundAlt = '',
   footer,
+  layout = 'bottom-footer',
   children,
 }: HeroSlideFrameProps) {
   return (
-    <section className="hero-frame">
+    <section className={`hero-frame hero-frame--${layout}`}>
       <img className="hero-frame__bg" src={backgroundSrc} alt={backgroundAlt} />
       <div className="hero-frame__scrim" aria-hidden="true" />
-      <div className="hero-frame__content">{children}</div>
-      <div className="hero-frame__footer">
-        <span className="hero-frame__line hero-frame__line--left" aria-hidden="true" />
-        <div className="hero-frame__footer-label">{footer}</div>
-        <span className="hero-frame__line hero-frame__line--right" aria-hidden="true" />
+      <div className="hero-frame__content">
+        {children}
+        {layout === 'centered-subtitle' && (
+          <div className="hero-frame__subtitle">{footer}</div>
+        )}
       </div>
+      {layout === 'bottom-footer' && (
+        <div className="hero-frame__footer">
+          <span className="hero-frame__line hero-frame__line--left" aria-hidden="true" />
+          <div className="hero-frame__footer-label">{footer}</div>
+          <span className="hero-frame__line hero-frame__line--right" aria-hidden="true" />
+        </div>
+      )}
     </section>
   );
 }
@@ -98,6 +106,10 @@ interface PhotoFrameProps {
 
 export function PhotoFrame({ photo, className = '', style }: PhotoFrameProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [photo.src]);
 
   return (
     <div className={`photo-frame ${className}`} style={style}>

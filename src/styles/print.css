@@ -19,7 +19,9 @@
 
   .deck-viewport,
   .deck-chrome,
-  .overview-overlay {
+  .overview-overlay,
+  .editor-drawer,
+  .ed-shell-split {
     display: none !important;
   }
 

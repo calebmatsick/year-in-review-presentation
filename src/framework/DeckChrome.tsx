@@ -4,6 +4,7 @@ import {
   Grid2x2,
   Maximize2,
   Minimize2,
+  Pencil,
   Printer,
   X,
 } from 'lucide-react';
@@ -18,21 +19,29 @@ export function DeckChrome() {
     slideIndex,
     totalSlides,
     isOverviewOpen,
+    isEditorOpen,
     isFullscreen,
     isIdle,
+    isDirty,
     selectDeck,
     prevSlide,
     nextSlide,
     toggleOverview,
+    toggleEditor,
     toggleFullscreen,
     printDeck,
   } = useDeck();
 
+  const chromeClass = [
+    'deck-chrome',
+    isIdle && !isOverviewOpen && !isEditorOpen ? 'is-idle' : '',
+    isEditorOpen ? 'is-editor-open' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <nav
-      className={isIdle && !isOverviewOpen ? 'deck-chrome is-idle' : 'deck-chrome'}
-      aria-label="Presentation controls"
-    >
+    <nav className={chromeClass} aria-label="Presentation controls">
       <select
         className="chrome-select"
         aria-label="Select presentation year"
@@ -76,6 +85,18 @@ export function DeckChrome() {
       </button>
 
       <span className="chrome-divider" aria-hidden="true" />
+
+      <button
+        type="button"
+        className={isEditorOpen ? 'chrome-btn chrome-btn--active' : 'chrome-btn'}
+        onClick={toggleEditor}
+        title="Open Presentation Studio / Editor (E)"
+        aria-label="Toggle editor"
+        style={{ position: 'relative' }}
+      >
+        <Pencil size={15} />
+        {isDirty && <span className="chrome-dirty-dot" aria-label="Unsaved changes" />}
+      </button>
 
       <button
         type="button"

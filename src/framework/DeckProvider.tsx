@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { FinancialReviewConfig } from '../data/schema';
+import { checkLocalEditorAvailable } from '../editor/editorApi';
 import { buildSlides, type SlideDefinition } from '../slides/buildSlides';
 
 interface DeckContextValue {
@@ -19,16 +20,25 @@ interface DeckContextValue {
   slideIndex: number;
   totalSlides: number;
   isOverviewOpen: boolean;
+  isEditorOpen: boolean;
   isFullscreen: boolean;
   isIdle: boolean;
+  isDirty: boolean;
+  localSaveEnabled: boolean;
   selectDeck: (deckId: string) => void;
   goToSlide: (index: number) => void;
   nextSlide: () => void;
   prevSlide: () => void;
   toggleOverview: () => void;
   setOverviewOpen: (open: boolean) => void;
+  toggleEditor: () => void;
+  setEditorOpen: (open: boolean) => void;
   toggleFullscreen: () => void;
   printDeck: () => void;
+  updateActiveDeck: (updater: (prev: FinancialReviewConfig) => FinancialReviewConfig) => void;
+  revertActiveDeck: () => void;
+  markActiveDeckSaved: () => void;
+  addNewDeck: (deck: FinancialReviewConfig) => void;
 }
 
 const DeckContext = createContext<DeckContextValue | null>(null);
@@ -45,28 +55,56 @@ function parseHash(decks: FinancialReviewConfig[]): { deckId: string; slideIndex
   return { deckId: maybeDeck.id, slideIndex: idx };
 }
 
+function deepClone<T>(val: T): T {
+  return JSON.parse(JSON.stringify(val)) as T;
+}
+
 interface DeckProviderProps {
   decks: FinancialReviewConfig[];
   children: ReactNode;
 }
 
-export function DeckProvider({ decks, children }: DeckProviderProps) {
-  const initial = useMemo(() => parseHash(decks), [decks]);
+export function DeckProvider({ decks: initialDecks, children }: DeckProviderProps) {
+  const [decksState, setDecksState] = useState<FinancialReviewConfig[]>(() =>
+    initialDecks.map((d) => deepClone(d))
+  );
+  const snapshotsRef = useRef<Map<string, FinancialReviewConfig>>(
+    new Map(initialDecks.map((d) => [d.id, deepClone(d)]))
+  );
+  const [dirtyIds, setDirtyIds] = useState<Set<string>>(() => new Set());
+  const [localSaveEnabled, setLocalSaveEnabled] = useState(false);
+
+  const initial = useMemo(() => parseHash(initialDecks), [initialDecks]);
   const [activeDeckId, setActiveDeckId] = useState(initial.deckId);
   const [slideIndex, setSlideIndex] = useState(initial.slideIndex);
   const [isOverviewOpen, setOverviewOpen] = useState(
     () => new URLSearchParams(window.location.search).get('overview') === '1'
+  );
+  const [isEditorOpen, setEditorOpen] = useState(
+    () => new URLSearchParams(window.location.search).get('edit') === '1'
   );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isIdle, setIsIdle] = useState(false);
   const idleTimerRef = useRef<number | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
+  // Probe local Vite dev persistence plugin once on mount
+  useEffect(() => {
+    let alive = true;
+    checkLocalEditorAvailable().then((ok) => {
+      if (alive) setLocalSaveEnabled(ok);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const activeDeck = useMemo(
-    () => decks.find((d) => d.id === activeDeckId) ?? decks[0],
-    [decks, activeDeckId]
+    () => decksState.find((d) => d.id === activeDeckId) ?? decksState[0],
+    [decksState, activeDeckId]
   );
 
+  const isDirty = dirtyIds.has(activeDeck.id);
   const slides = useMemo(() => buildSlides(activeDeck), [activeDeck]);
   const totalSlides = slides.length;
   const clampedIndex = Math.max(0, Math.min(slideIndex, Math.max(0, totalSlides - 1)));
@@ -85,9 +123,10 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
     }
   }, [activeDeck.id, clampedIndex]);
 
-  // Apply optional per-deck theme overrides to :root
+  // Apply theme preset & optional per-deck theme overrides to :root
   useEffect(() => {
     const root = document.documentElement;
+    root.dataset.theme = activeDeck.themePreset ?? 'evergreen';
     const t = activeDeck.theme;
     const mapping: [string, string | undefined][] = [
       ['--slide-outer-bg', t?.outerBg],
@@ -110,13 +149,13 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
   // Listen to browser hashchange
   useEffect(() => {
     const onHash = () => {
-      const parsed = parseHash(decks);
+      const parsed = parseHash(decksState);
       setActiveDeckId(parsed.deckId);
       setSlideIndex(parsed.slideIndex);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, [decks]);
+  }, [decksState]);
 
   // Track fullscreen state
   useEffect(() => {
@@ -125,7 +164,7 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
 
-  // Auto-dim chrome after pointer idle
+  // Auto-dim chrome after pointer idle (never dims while editing)
   useEffect(() => {
     const wake = () => {
       setIsIdle(false);
@@ -170,6 +209,10 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
     setOverviewOpen((prev) => !prev);
   }, []);
 
+  const toggleEditor = useCallback(() => {
+    setEditorOpen((prev) => !prev);
+  }, []);
+
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen?.().catch(() => {});
@@ -180,7 +223,67 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
 
   const printDeck = useCallback(() => {
     setOverviewOpen(false);
-    window.setTimeout(() => window.print(), 60);
+    setEditorOpen(false);
+    window.setTimeout(() => window.print(), 80);
+  }, []);
+
+  const updateActiveDeck = useCallback(
+    (updater: (prev: FinancialReviewConfig) => FinancialReviewConfig) => {
+      setDecksState((prevList) =>
+        prevList.map((d) => (d.id === activeDeckId ? updater(d) : d))
+      );
+      setDirtyIds((prev) => {
+        if (prev.has(activeDeckId)) return prev;
+        const next = new Set(prev);
+        next.add(activeDeckId);
+        return next;
+      });
+    },
+    [activeDeckId]
+  );
+
+  const revertActiveDeck = useCallback(() => {
+    const snap = snapshotsRef.current.get(activeDeckId);
+    if (!snap) return;
+    setDecksState((prevList) =>
+      prevList.map((d) => (d.id === activeDeckId ? deepClone(snap) : d))
+    );
+    setDirtyIds((prev) => {
+      const next = new Set(prev);
+      next.delete(activeDeckId);
+      return next;
+    });
+  }, [activeDeckId]);
+
+  const markActiveDeckSaved = useCallback(() => {
+    snapshotsRef.current.set(activeDeckId, deepClone(activeDeck));
+    setDirtyIds((prev) => {
+      const next = new Set(prev);
+      next.delete(activeDeckId);
+      return next;
+    });
+  }, [activeDeckId, activeDeck]);
+
+  const addNewDeck = useCallback((deck: FinancialReviewConfig) => {
+    const copy = deepClone(deck);
+    snapshotsRef.current.set(copy.id, deepClone(copy));
+    setDecksState((prevList) => {
+      const filtered = prevList.filter((d) => d.id !== copy.id);
+      return [copy, ...filtered].sort((a, b) => {
+        if (a.isExample && !b.isExample) return 1;
+        if (!a.isExample && b.isExample) return -1;
+        return b.year - a.year || a.label.localeCompare(b.label);
+      });
+    });
+    setDirtyIds((prev) => {
+      const next = new Set(prev);
+      next.add(copy.id);
+      return next;
+    });
+    setActiveDeckId(copy.id);
+    setSlideIndex(0);
+    setOverviewOpen(false);
+    setEditorOpen(true);
   }, []);
 
   // Keyboard shortcuts
@@ -199,6 +302,13 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
 
       if (e.key === 'Escape') {
         if (isOverviewOpen) setOverviewOpen(false);
+        else if (isEditorOpen) setEditorOpen(false);
+        return;
+      }
+
+      if (e.key === 'e' || e.key === 'E') {
+        e.preventDefault();
+        toggleEditor();
         return;
       }
 
@@ -239,18 +349,29 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOverviewOpen, toggleOverview, toggleFullscreen, printDeck, nextSlide, prevSlide, goToSlide, totalSlides]);
+  }, [
+    isOverviewOpen,
+    isEditorOpen,
+    toggleOverview,
+    toggleEditor,
+    toggleFullscreen,
+    printDeck,
+    nextSlide,
+    prevSlide,
+    goToSlide,
+    totalSlides,
+  ]);
 
   // Touch swipe navigation
   useEffect(() => {
     const onTouchStart = (e: TouchEvent) => {
-      if (isOverviewOpen || e.touches.length !== 1) return;
+      if (isOverviewOpen || isEditorOpen || e.touches.length !== 1) return;
       touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     };
     const onTouchEnd = (e: TouchEvent) => {
       const start = touchStartRef.current;
       touchStartRef.current = null;
-      if (!start || isOverviewOpen || e.changedTouches.length !== 1) return;
+      if (!start || isOverviewOpen || isEditorOpen || e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - start.x;
       const dy = e.changedTouches[0].clientY - start.y;
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -264,26 +385,35 @@ export function DeckProvider({ decks, children }: DeckProviderProps) {
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchend', onTouchEnd);
     };
-  }, [isOverviewOpen, nextSlide, prevSlide]);
+  }, [isOverviewOpen, isEditorOpen, nextSlide, prevSlide]);
 
   const value: DeckContextValue = {
-    decks,
+    decks: decksState,
     activeDeck,
     activeDeckId: activeDeck.id,
     slides,
     slideIndex: clampedIndex,
     totalSlides,
     isOverviewOpen,
+    isEditorOpen,
     isFullscreen,
     isIdle,
+    isDirty,
+    localSaveEnabled,
     selectDeck,
     goToSlide,
     nextSlide,
     prevSlide,
     toggleOverview,
     setOverviewOpen,
+    toggleEditor,
+    setEditorOpen,
     toggleFullscreen,
     printDeck,
+    updateActiveDeck,
+    revertActiveDeck,
+    markActiveDeckSaved,
+    addNewDeck,
   };
 
   return <DeckContext.Provider value={value}>{children}</DeckContext.Provider>;

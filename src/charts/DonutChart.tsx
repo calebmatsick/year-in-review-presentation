@@ -98,7 +98,7 @@ export function DonutChart({ accounts, categories }: DonutChartProps) {
             <text
               x={CX}
               y={CY - 22}
-              fill="#DCFCC4"
+              fill="var(--chart-highlight)"
               fontSize={22}
               fontWeight={600}
               fontFamily="var(--font-display)"
@@ -108,17 +108,17 @@ export function DonutChart({ accounts, categories }: DonutChartProps) {
             <text
               x={CX}
               y={CY + 14}
-              fill="#FFFFFF"
+              fill="var(--chart-label)"
               fontSize={32}
               fontWeight={600}
-              fontFamily="var(--font-display)"
+              fontFamily="var(--font-body)"
             >
               {formatCurrency(activeSlice.value)}
             </text>
             <text
               x={CX}
               y={CY + 44}
-              fill="#B8CEC4"
+              fill="var(--slide-muted)"
               fontSize={20}
               fontWeight={500}
             >

@@ -249,15 +249,22 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
           {layout.links.map((link, idx) => {
             const d = linkPath(link) ?? '';
             const highlighted = isLinkHighlighted(link, idx);
-            const opacity = anyHover ? (highlighted ? 0.78 : 0.12) : 0.42;
+            const opacity = anyHover
+              ? highlighted
+                ? 'var(--sankey-ribbon-hover-opacity, 0.78)'
+                : 'var(--sankey-ribbon-dim-opacity, 0.12)'
+              : 'var(--sankey-ribbon-opacity, 0.42)';
             return (
               <path
                 key={idx}
                 d={d}
                 stroke={link.color}
                 strokeWidth={Math.max(1.5, link.width ?? 1)}
-                strokeOpacity={opacity}
-                style={{ transition: 'stroke-opacity 150ms ease', cursor: 'pointer' }}
+                style={{
+                  strokeOpacity: opacity,
+                  transition: 'stroke-opacity 150ms ease',
+                  cursor: 'pointer',
+                }}
                 onMouseEnter={() => {
                   setHoveredLinkIdx(idx);
                   setHoveredNodeId(null);
@@ -323,7 +330,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                   <text
                     textAnchor="end"
                     y={-2}
-                    fill="#F3F7F4"
+                    fill="var(--chart-label)"
                     fontSize={16}
                     fontWeight={500}
                   >
@@ -332,7 +339,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                   <text
                     textAnchor="end"
                     y={16}
-                    fill="#DCFCC4"
+                    fill="var(--chart-value)"
                     fontSize={15}
                     fontWeight={600}
                   >
@@ -353,14 +360,14 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                     width={labelW}
                     height={54}
                     rx={8}
-                    fill="rgba(22, 41, 36, 0.9)"
-                    stroke="rgba(220, 252, 196, 0.3)"
+                    fill="var(--chart-pill-bg)"
+                    stroke="var(--chart-pill-stroke)"
                     strokeWidth={1}
                   />
                   <text
                     textAnchor="middle"
                     y={-6}
-                    fill="#FFFFFF"
+                    fill="var(--chart-pill-title)"
                     fontSize={16}
                     fontWeight={600}
                   >
@@ -369,7 +376,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                   <text
                     textAnchor="middle"
                     y={16}
-                    fill="#DCFCC4"
+                    fill="var(--chart-pill-value)"
                     fontSize={16}
                     fontWeight={700}
                   >
@@ -380,7 +387,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
             }
 
             if (node.column === 2) {
-              // Label positioned just to the right of column 2 bar with subtle dark pill backing
+              // Label positioned just to the right of column 2 bar with subtle pill backing
               const textLen = Math.max(node.label.length, formattedVal.length);
               const pillW = Math.max(82, textLen * 8.4 + 16);
               return (
@@ -391,7 +398,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                       y1={nodeMidY}
                       x2={x1 + 8}
                       y2={midY}
-                      stroke="rgba(220,252,196,0.4)"
+                      stroke="var(--chart-leader-line)"
                       strokeWidth={1}
                     />
                   )}
@@ -402,14 +409,14 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                       width={pillW}
                       height={38}
                       rx={6}
-                      fill="rgba(20, 38, 33, 0.92)"
-                      stroke="rgba(220, 252, 196, 0.16)"
+                      fill="var(--chart-pill-bg)"
+                      stroke="var(--chart-pill-stroke)"
                       strokeWidth={1}
                     />
                     <text
                       textAnchor="start"
                       y={-3}
-                      fill="#FFFFFF"
+                      fill="var(--chart-pill-title)"
                       fontSize={14}
                       fontWeight={600}
                     >
@@ -418,7 +425,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                     <text
                       textAnchor="start"
                       y={13}
-                      fill="#DCFCC4"
+                      fill="var(--chart-pill-value)"
                       fontSize={13}
                       fontWeight={600}
                     >
@@ -438,7 +445,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                 <text
                   textAnchor="start"
                   y={-2}
-                  fill="#F3F7F4"
+                  fill="var(--chart-label)"
                   fontSize={labelFontSize}
                   fontWeight={500}
                 >
@@ -447,7 +454,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                 <text
                   textAnchor="start"
                   y={13}
-                  fill="#C8E6B8"
+                  fill="var(--chart-value-muted)"
                   fontSize={12.5}
                   fontWeight={600}
                 >
@@ -475,7 +482,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                 {activeNode.isAutoRemainder ? ' (auto-balanced)' : ''}
               </div>
               <div>{formatCurrency(activeNode.amount)}</div>
-              <div style={{ color: '#b8cec4', fontSize: 12 }}>
+              <div style={{ color: 'var(--chart-tooltip-muted)', fontSize: 12 }}>
                 {(activeNode.shareOfIncome * 100).toFixed(1)}% of total income
                 {activeNode.parentLabel && activeNode.shareOfParent !== undefined
                   ? ` · ${(activeNode.shareOfParent * 100).toFixed(1)}% of ${activeNode.parentLabel}`
@@ -489,7 +496,7 @@ export function SankeyChart({ scenario }: SankeyChartProps) {
                 {(activeLink.source as SNode).label} → {(activeLink.target as SNode).label}
               </div>
               <div>{formatCurrency(activeLink.value)}</div>
-              <div style={{ color: '#b8cec4', fontSize: 12 }}>
+              <div style={{ color: 'var(--chart-tooltip-muted)', fontSize: 12 }}>
                 {totalIncome > 0 ? ((activeLink.value / totalIncome) * 100).toFixed(1) : '0.0'}% of total income
               </div>
             </>

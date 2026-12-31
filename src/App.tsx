@@ -1,3 +1,4 @@
+import { EditorDrawer } from './editor/EditorDrawer';
 import { DeckChrome, OverviewGrid } from './framework/DeckChrome';
 import { DeckProvider, useDeck } from './framework/DeckProvider';
 import { SlideStage } from './framework/SlideStage';
@@ -9,9 +10,14 @@ function PresentationShell() {
 
   return (
     <>
-      <main className="deck-viewport">
-        <SlideStage isFullscreen={isFullscreen}>{activeSlide?.render()}</SlideStage>
-      </main>
+      <div className="ed-shell-split">
+        <div className="ed-shell-stage">
+          <main className="deck-viewport">
+            <SlideStage isFullscreen={isFullscreen}>{activeSlide?.render()}</SlideStage>
+          </main>
+        </div>
+        <EditorDrawer />
+      </div>
 
       <DeckChrome />
       <OverviewGrid />

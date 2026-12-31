@@ -18,6 +18,8 @@ export interface SlideDefinition {
 }
 
 export function buildSlides(config: FinancialReviewConfig): SlideDefinition[] {
+  const heroLayout = config.themePreset === 'ink-wash' ? 'centered-subtitle' : 'bottom-footer';
+
   const slides: SlideDefinition[] = [
     {
       id: 'cover',
@@ -27,6 +29,7 @@ export function buildSlides(config: FinancialReviewConfig): SlideDefinition[] {
           titleLines={config.cover.titleLines}
           date={config.cover.date}
           heroImage={config.cover.heroImage}
+          layout={heroLayout}
         />
       ),
     },
@@ -126,6 +129,7 @@ export function buildSlides(config: FinancialReviewConfig): SlideDefinition[] {
           messageLines={config.closing.messageLines}
           footer={config.closing.footer}
           heroImage={config.closing.heroImage}
+          layout={heroLayout}
         />
       ),
     },

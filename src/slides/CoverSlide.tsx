@@ -6,15 +6,22 @@ interface CoverSlideProps {
   titleLines: string[];
   date: CoverDate | string;
   heroImage: string;
+  layout?: 'bottom-footer' | 'centered-subtitle';
 }
 
-export function CoverSlide({ titleLines, date, heroImage }: CoverSlideProps) {
+export function CoverSlide({
+  titleLines,
+  date,
+  heroImage,
+  layout = 'bottom-footer',
+}: CoverSlideProps) {
   const dateParts = formatCoverDateParts(date);
 
   return (
     <HeroSlideFrame
       backgroundSrc={heroImage}
-      backgroundAlt="Forest cover backdrop"
+      backgroundAlt="Cover backdrop"
+      layout={layout}
       footer={
         <>
           {dateParts.prefix}

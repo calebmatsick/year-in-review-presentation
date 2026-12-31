@@ -64,7 +64,7 @@ export function AccountBarChart({
           role="img"
           aria-label="Account breakdown bar chart"
         >
-          {/* Subtle sage horizontal gridlines & compact Y ticks */}
+          {/* Subtle horizontal gridlines & compact Y ticks */}
           {ticks.map((tick) => {
             const y = PAD.top + (1 - tick / maxVal) * plotH;
             return (
@@ -74,7 +74,7 @@ export function AccountBarChart({
                   x2={SVG_W - PAD.right}
                   y1={y}
                   y2={y}
-                  stroke={tick === 0 ? 'rgba(220, 252, 196, 0.45)' : 'rgba(220, 252, 196, 0.18)'}
+                  stroke={tick === 0 ? 'var(--chart-baseline)' : 'var(--chart-grid)'}
                   strokeWidth={tick === 0 ? 1.5 : 1}
                   strokeDasharray={tick === 0 ? undefined : '3 4'}
                 />
@@ -82,7 +82,7 @@ export function AccountBarChart({
                   x={PAD.left - 16}
                   y={y + 5}
                   textAnchor="end"
-                  fill="#c8dbd1"
+                  fill="var(--chart-axis)"
                   fontSize={14}
                   fontWeight={500}
                 >
@@ -116,7 +116,7 @@ export function AccountBarChart({
                     x={x + barW / 2}
                     y={Math.max(14, y - 8)}
                     textAnchor="middle"
-                    fill="#DCFCC4"
+                    fill="var(--chart-highlight)"
                     fontSize={14}
                     fontWeight={600}
                   >
@@ -132,7 +132,7 @@ export function AccountBarChart({
             x={PAD.left + plotW / 2}
             y={SVG_H - 12}
             textAnchor="middle"
-            fill="#9db8ac"
+            fill="var(--chart-axis-muted)"
             fontSize={14}
             fontWeight={500}
           >
@@ -151,7 +151,7 @@ export function AccountBarChart({
           >
             <div className="chart-tooltip__title">{activeAccount.name}</div>
             <div>{formatCurrency(activeAccount.balance)}</div>
-            <div style={{ color: '#b8cec4', fontSize: 12 }}>
+            <div style={{ color: 'var(--chart-tooltip-muted)', fontSize: 12 }}>
               {totalBalance > 0 ? ((activeAccount.balance / totalBalance) * 100).toFixed(1) : '0.0'}% of total accounts
             </div>
           </div>
